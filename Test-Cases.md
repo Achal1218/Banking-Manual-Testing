@@ -1,83 +1,41 @@
 # Manual test cases
 
-All cases are planned. Expectations are practice hypotheses until confirmed. Use only fictional data and owned demo accounts. Record actual results and evidence in the execution log.
+Use fresh demo state for each case. These are manual replay instructions; recorded results are from the logic harness.
 
-## Registration
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| REG-01 | Valid registration | Unique fictional user | Enter all valid fields and submit. | Registration succeeds; account overview or welcome is displayed. | High |
-| REG-02 | Required first name | Valid data except blank first name | Submit registration. | Required-field feedback; no new registration. | Medium |
-| REG-03 | Required username | Valid data except blank username | Submit registration. | Username validation; no account created. | High |
-| REG-04 | Duplicate username | Existing demo user | Register a second user with the same username. | Duplicate is rejected; existing account unchanged. | High |
-| REG-05 | Password mismatch | Password and confirmation differ | Submit valid form with mismatch. | Mismatch feedback; registration not completed. | High |
-| REG-06 | Blank password | Valid data except blank password and confirmation | Submit registration. | Required password feedback; account not created. | High |
-
-## Authentication
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| AUTH-01 | Valid login | Registered user | Enter valid username and password; submit. | Authenticated account overview opens. | High |
-| AUTH-02 | Wrong password | Registered user | Enter correct username and incorrect password. | Login rejected; account data not shown. | High |
-| AUTH-03 | Unknown username | Unregistered fictional username | Enter unknown username and any disposable password. | Login rejected; no account information displayed. | High |
-| AUTH-04 | Empty username | Blank username and nonempty password | Submit login form. | Login prevented; no authenticated session. | High |
-| AUTH-05 | Empty password | Existing username and blank password | Submit login form. | Login prevented; no authenticated session. | High |
-| AUTH-06 | Password case | Existing mixed-case password | Change only password letter case; submit. | Incorrect password rejected. | High |
-
-## Accounts
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| ACC-01 | Account overview | Logged-in user with accounts | Open Accounts Overview; compare listed balances to account detail. | Owned accounts appear; overview and detail agree. | High |
-| ACC-02 | Open checking account | Eligible funding account | Open New Account; choose checking and funding account; submit. | New account confirmation and new account in overview. | High |
-| ACC-03 | Open savings account | Eligible funding account | Open New Account; choose savings and funding account; submit. | Savings account is created and visible. | Medium |
-| ACC-04 | Account detail navigation | At least one account | Click the account number from overview. | Details refer to the selected account. | High |
-| ACC-05 | Balance after new account | Record source and opening balances | Create a new account using existing funding account; recheck both. | Balances and opening funding transaction reconcile to configured rules. | High |
-
-## Transfers
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| XFER-01 | Transfer between accounts | Two accounts A and B; A has sufficient funds | Record balances; transfer 10.00 A→B; revisit both accounts. | A decreases and B increases by 10.00; matching transaction entries. | High |
-| XFER-02 | Minimum positive amount | A and B with sufficient funds | Transfer 0.01 A→B; inspect balances. | If cent transfers supported, exact 0.01 change; otherwise documented validation. | High |
-| XFER-03 | Zero amount | A and B | Enter 0; submit; compare balances. | No funds moved and no unintended transaction. | High |
-| XFER-04 | Negative amount | A and B | Enter -10; submit; compare balances. | Rejected; neither balance changes. | High |
-| XFER-05 | Blank amount | A and B | Leave amount blank and submit. | Validation shown; no balance change. | High |
-| XFER-06 | Non-numeric amount | A and B | Enter abc; submit. | Validation or blocked input; no transaction. | High |
-| XFER-07 | Excess precision | A and B | Enter 1.001; submit and inspect balances. | Reject or apply documented precision rules consistently; clarify if undefined. | Medium |
-| XFER-08 | Full available balance | A and B; record available balance | Transfer exactly available balance; inspect both accounts. | Outcome matches documented available-funds policy; ledger reconciles. | High |
-| XFER-09 | Above available balance | A and B; record available balance | Transfer available balance + 0.01; inspect results. | Outcome follows verified overdraft policy; no unexplained balance change. | High |
-| XFER-10 | Duplicate submit | A and B; sufficient funds | Submit once; if page allows rapid repeat click, check history. | One intended transfer; any duplicates investigated against requirements. | High |
-
-## Bill payment
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| BILL-01 | Valid bill payment | Fictional payee, funded account | Enter valid payee and matching account numbers; pay 5.00. | Payment confirmation and correctly reduced account balance. | High |
-| BILL-02 | Missing payee name | Otherwise valid payee | Leave payee name blank and submit. | Validation shown; no payment posted. | Medium |
-| BILL-03 | Mismatched payee accounts | Different account and verify account values | Submit bill payment. | Mismatch rejected; no funds deducted. | High |
-| BILL-04 | Blank payment amount | Valid payee | Leave payment amount blank and submit. | Payment rejected; no funds deducted. | High |
-| BILL-05 | Negative payment amount | Valid payee | Enter -5 and submit. | Invalid amount rejected; balance unchanged. | High |
-| BILL-06 | Payment history | Completed valid payment | Open account detail and locate payment entry. | Transaction amount, account and description reconcile with payment. | High |
-
-## Transaction history
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| HIST-01 | Find known transaction ID | Previously created transaction ID | Open Find Transactions; search by ID. | Matching transaction only is returned with correct details. | High |
-| HIST-02 | Find by amount | Known transfer or payment amount | Search by amount on the relevant account. | Matching transaction entries appear. | Medium |
-| HIST-03 | No matching transactions | Unused amount or ID | Search by unsupported match value in valid format. | Empty result or clear no-match feedback; no unrelated data. | Medium |
-
-## Profile
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| PROF-01 | Update address | Logged-in disposable user | Update fictional street/city and submit; revisit profile. | New values are displayed and persisted. | Medium |
-| PROF-02 | Update phone | Fictional phone number | Change phone and save; log out and back in; revisit profile. | Updated value persists. | Medium |
-
-## Session
-
-| Case ID | Scenario | Preconditions / data | Steps | Expected result | Priority |
-| --- | --- | --- | --- | --- | --- |
-| SESS-01 | Logout | Logged-in user | Click logout; inspect page. | Session ends and login is required. | High |
-| SESS-02 | Browser back after logout | Logged-out user with prior account page | Use browser back; refresh if needed. | Protected account data is not retrievable after session termination. | High |
+| Case ID | Requirement | Scenario | Test data | Steps | Expected result | Priority |
+| --- | --- | --- | --- | --- | --- | --- |
+| AUTH-01 | R01 | Valid login | qa.demo / Demo123! | Enter valid credentials and submit | Welcome; overview is displayed | High |
+| AUTH-02 | R01 | Wrong password | ["qa.demo","wrong"] | Enter specified credentials; submit | Invalid credentials; user remains signed out | High |
+| AUTH-03 | R01 | Unknown user | ["unknown","Demo123!"] | Enter specified credentials; submit | Invalid credentials; user remains signed out | High |
+| AUTH-04 | R01 | Blank username | ["","Demo123!"] | Enter specified credentials; submit | Invalid credentials; user remains signed out | High |
+| AUTH-05 | R01 | Blank password | ["qa.demo",""] | Enter specified credentials; submit | Invalid credentials; user remains signed out | High |
+| ACC-01 | R02 | Opening balances | Fresh demo | Sign in; Overview | Checking $1,000; Savings $500 | High |
+| ACC-02 | R02 | Empty history | Fresh demo | Sign in and open History | No matching transactions | Medium |
+| XFER-01 | R03 | Normal transfer | 10 Checking → Savings | Sign in; select accounts; enter amount; submit; inspect balances/history | Success; Checking 990 and Savings 510; one transfer | High |
+| XFER-02 | R03 | Minimum cent | 0.01 Checking → Savings | Sign in; select accounts; enter amount; submit; inspect balances/history | Success; Checking 999.99 and Savings 500.01; one transfer | High |
+| XFER-03 | R03 | Full balance | 1000 Checking → Savings | Sign in; select accounts; enter amount; submit; inspect balances/history | Success; Checking 0 and Savings 1500; one transfer | High |
+| XFER-04 | R03 | Reverse transfer | 25 Savings → Checking | Sign in; select accounts; enter amount; submit; inspect balances/history | Success; Checking 1025 and Savings 475; one transfer | High |
+| XFER-05 | R04 | Zero | 0 | Sign in; submit specified transfer; review balances/history | Enter a positive amount with up to two decimal places. Balances unchanged; no transaction | High |
+| XFER-06 | R04 | Negative | -10 | Sign in; submit specified transfer; review balances/history | Enter a positive amount with up to two decimal places. Balances unchanged; no transaction | High |
+| XFER-07 | R04 | Blank | (blank) | Sign in; submit specified transfer; review balances/history | Enter a positive amount with up to two decimal places. Balances unchanged; no transaction | High |
+| XFER-08 | R04 | Non-numeric | abc | Sign in; submit specified transfer; review balances/history | Enter a positive amount with up to two decimal places. Balances unchanged; no transaction | High |
+| XFER-09 | R04 | Three decimals | 1.001 | Sign in; submit specified transfer; review balances/history | Enter a positive amount with up to two decimal places. Balances unchanged; no transaction | High |
+| XFER-10 | R04 | Above balance | 1000.01 | Sign in; submit specified transfer; review balances/history | Insufficient funds. Balances unchanged; no transaction | High |
+| XFER-11 | R04 | Same account | 5 | Sign in; submit specified transfer; review balances/history | Choose different accounts. Balances unchanged; no transaction | High |
+| BILL-01 | R05 | Valid bill payment | Demo Utilities; 12345/12345; $10 | Sign in; enter bill details; submit; inspect balance/history | Payment accepted; Checking $990; one bill record | High |
+| BILL-02 | R06 | Mismatched confirmation | {"confirm":"54321"} | Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history | Account numbers do not match. No payment posted | High |
+| BILL-03 | R06 | Missing payee | {"payee":""} | Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history | Enter valid payee details. No payment posted | High |
+| BILL-04 | R06 | Non-numeric account | {"number":"ABCD","confirm":"ABCD"} | Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history | Enter valid payee details. No payment posted | High |
+| BILL-05 | R06 | Zero amount | {"amount":"0"} | Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history | Enter a positive amount with up to two decimal places. No payment posted | High |
+| BILL-06 | R06 | Negative amount | {"amount":"-5"} | Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history | Enter a positive amount with up to two decimal places. No payment posted | High |
+| BILL-07 | R06 | Insufficient funds | {"amount":"1000.01"} | Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history | Insufficient funds. No payment posted | High |
+| BILL-08 | R06 | Blank amount | {"amount":""} | Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history | Enter a positive amount with up to two decimal places. No payment posted | High |
+| HIST-01 | R07 | Filter All | One transfer and one bill | Complete both transactions; History; select All | 2 matching transaction(s) | Medium |
+| HIST-02 | R07 | Filter Transfer | One transfer and one bill | Complete both transactions; History; select Transfer | 1 matching transaction(s) | Medium |
+| HIST-03 | R07 | Filter Bill payment | One transfer and one bill | Complete both transactions; History; select Bill payment | 1 matching transaction(s) | Medium |
+| HIST-04 | R07 | Empty filter | One transfer only | Transfer 10; History; filter Bill payment | No matching records | Medium |
+| PROF-01 | R08 | Valid profile update | Alex Test; 5551234 | Sign in; Profile; update name and phone; Save; revisit | Both fields persist in session | Medium |
+| PROF-02 | R08 | Blank name | ["","5550100"] | Sign in; Profile; submit specified details | Validation; original profile remains | Medium |
+| PROF-03 | R08 | Invalid phone | ["Demo Customer","abc"] | Sign in; Profile; submit specified details | Validation; original profile remains | Medium |
+| SESS-01 | R09 | Logout | Authenticated user | Click logout | Sign-in screen; account controls hidden | High |
+| SESS-02 | R09 | Reset demo | A completed transfer | Reset; sign in again | Initial balances; no transaction | Medium |

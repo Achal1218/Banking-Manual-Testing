@@ -1,29 +1,19 @@
 # Retesting and regression
 
-## Retesting process
-1. Confirm issue ID, fixed build and original reproduction steps.
-2. Use the same data conditions where possible.
-3. Repeat the original steps and verify expected behaviour.
-4. Compare new evidence against the original defect.
-5. Close only if the defect is resolved; reopen if still reproducible.
-6. Execute impacted regression tests separately.
+## Fix verification
+| Defect | Baseline | Fixed build | Expected after fix | Observed fixed build |
+| --- | --- | --- | --- | --- |
+| BUG-001 / XFER-06 | Fail | Pass | Reject -10; unchanged balances and ledger | Expected validation; $1,000/$500; no transaction |
+| BUG-002 / BILL-02 | Fail | Pass | Reject mismatched account details; no debit | Expected validation; $1,000/$500; no transaction |
 
-## Retest log
-| Defect ID | Original case | Fixed build | Retest date | Result | Evidence | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | Not started | — | Pending fix |
-
-## Regression selection
-
-| Change area | Regression cases | Reason |
+## Impact-based regression
+| Change | Impacted cases | Result on 1.1 |
 | --- | --- | --- |
-| Login / registration | REG-01–06, AUTH-01–06, SESS-01–02 | Authentication and session impact |
-| Account creation | ACC-01–05, XFER-01, HIST-01 | New accounts should be usable and visible |
-| Transfer validation | XFER-01–10, ACC-01, HIST-01–03 | Protect balance and transaction integrity |
-| Bill payment | BILL-01–06, ACC-01, HIST-01 | Check availability of correct payment record |
-| Profile update | PROF-01–02, AUTH-01, SESS-01 | Contact details must persist without affecting login |
+| Transfer amount validation | XFER-01 through XFER-11; ACC-01; HIST-01 through HIST-04 | Passed |
+| Payee account confirmation | BILL-01 through BILL-08; ACC-01; HIST-01 through HIST-04 | Passed |
+| Other modules | AUTH-01 through AUTH-05; ACC-02; PROF-01 through PROF-03; SESS-01 through SESS-02 | Passed |
 
-## Regression record
-For each selected test case, record actual result, Pass/Fail/Blocked and evidence in the execution log. If a new issue appears, raise a separate defect and link the affected change.
+Both targeted retests plus all 33 other cases passed with the logic test harness. The complete fixed-build regression run includes 35 cases. This is not a claim of full manual browser regression.
 
-Retesting proves a particular fix works; regression looks for unintended effects elsewhere.
+## Closure decision
+Seeded defects verified fixed at the handler/state level. No additional failures in the recorded run. Separate targeted browser checks of both fixes and valid transfer/bill payment regression also passed. See [Browser Evidence](Browser-Evidence.md); full visual/cross-browser regression was not executed. Safe for demonstration, not a production release.

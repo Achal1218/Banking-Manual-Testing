@@ -1,0 +1,2066 @@
+{
+  "method": "Node.js VM with minimal DOM adapter executing the original script and invoking form handlers. Not a full browser run.",
+  "date": "2026-12-21T14:00:41.681Z",
+  "node": "v24.24.0",
+  "cases": [
+    {
+      "id": "AUTH-01",
+      "req": "R01",
+      "title": "Valid login",
+      "data": "qa.demo / Demo123!",
+      "steps": "Enter valid credentials and submit",
+      "expected": "Welcome; overview is displayed",
+      "risk": "High"
+    },
+    {
+      "id": "AUTH-02",
+      "req": "R01",
+      "title": "Wrong password",
+      "data": "[\"qa.demo\",\"wrong\"]",
+      "steps": "Enter specified credentials; submit",
+      "expected": "Invalid credentials; user remains signed out",
+      "risk": "High"
+    },
+    {
+      "id": "AUTH-03",
+      "req": "R01",
+      "title": "Unknown user",
+      "data": "[\"unknown\",\"Demo123!\"]",
+      "steps": "Enter specified credentials; submit",
+      "expected": "Invalid credentials; user remains signed out",
+      "risk": "High"
+    },
+    {
+      "id": "AUTH-04",
+      "req": "R01",
+      "title": "Blank username",
+      "data": "[\"\",\"Demo123!\"]",
+      "steps": "Enter specified credentials; submit",
+      "expected": "Invalid credentials; user remains signed out",
+      "risk": "High"
+    },
+    {
+      "id": "AUTH-05",
+      "req": "R01",
+      "title": "Blank password",
+      "data": "[\"qa.demo\",\"\"]",
+      "steps": "Enter specified credentials; submit",
+      "expected": "Invalid credentials; user remains signed out",
+      "risk": "High"
+    },
+    {
+      "id": "ACC-01",
+      "req": "R02",
+      "title": "Opening balances",
+      "data": "Fresh demo",
+      "steps": "Sign in; Overview",
+      "expected": "Checking $1,000; Savings $500",
+      "risk": "High"
+    },
+    {
+      "id": "ACC-02",
+      "req": "R02",
+      "title": "Empty history",
+      "data": "Fresh demo",
+      "steps": "Sign in and open History",
+      "expected": "No matching transactions",
+      "risk": "Medium"
+    },
+    {
+      "id": "XFER-01",
+      "req": "R03",
+      "title": "Normal transfer",
+      "data": "10 Checking → Savings",
+      "steps": "Sign in; select accounts; enter amount; submit; inspect balances/history",
+      "expected": "Success; Checking 990 and Savings 510; one transfer",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-02",
+      "req": "R03",
+      "title": "Minimum cent",
+      "data": "0.01 Checking → Savings",
+      "steps": "Sign in; select accounts; enter amount; submit; inspect balances/history",
+      "expected": "Success; Checking 999.99 and Savings 500.01; one transfer",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-03",
+      "req": "R03",
+      "title": "Full balance",
+      "data": "1000 Checking → Savings",
+      "steps": "Sign in; select accounts; enter amount; submit; inspect balances/history",
+      "expected": "Success; Checking 0 and Savings 1500; one transfer",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-04",
+      "req": "R03",
+      "title": "Reverse transfer",
+      "data": "25 Savings → Checking",
+      "steps": "Sign in; select accounts; enter amount; submit; inspect balances/history",
+      "expected": "Success; Checking 1025 and Savings 475; one transfer",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-05",
+      "req": "R04",
+      "title": "Zero",
+      "data": "0",
+      "steps": "Sign in; submit specified transfer; review balances/history",
+      "expected": "Enter a positive amount with up to two decimal places. Balances unchanged; no transaction",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-06",
+      "req": "R04",
+      "title": "Negative",
+      "data": "-10",
+      "steps": "Sign in; submit specified transfer; review balances/history",
+      "expected": "Enter a positive amount with up to two decimal places. Balances unchanged; no transaction",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-07",
+      "req": "R04",
+      "title": "Blank",
+      "data": "(blank)",
+      "steps": "Sign in; submit specified transfer; review balances/history",
+      "expected": "Enter a positive amount with up to two decimal places. Balances unchanged; no transaction",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-08",
+      "req": "R04",
+      "title": "Non-numeric",
+      "data": "abc",
+      "steps": "Sign in; submit specified transfer; review balances/history",
+      "expected": "Enter a positive amount with up to two decimal places. Balances unchanged; no transaction",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-09",
+      "req": "R04",
+      "title": "Three decimals",
+      "data": "1.001",
+      "steps": "Sign in; submit specified transfer; review balances/history",
+      "expected": "Enter a positive amount with up to two decimal places. Balances unchanged; no transaction",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-10",
+      "req": "R04",
+      "title": "Above balance",
+      "data": "1000.01",
+      "steps": "Sign in; submit specified transfer; review balances/history",
+      "expected": "Insufficient funds. Balances unchanged; no transaction",
+      "risk": "High"
+    },
+    {
+      "id": "XFER-11",
+      "req": "R04",
+      "title": "Same account",
+      "data": "5",
+      "steps": "Sign in; submit specified transfer; review balances/history",
+      "expected": "Choose different accounts. Balances unchanged; no transaction",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-01",
+      "req": "R05",
+      "title": "Valid bill payment",
+      "data": "Demo Utilities; 12345/12345; $10",
+      "steps": "Sign in; enter bill details; submit; inspect balance/history",
+      "expected": "Payment accepted; Checking $990; one bill record",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-02",
+      "req": "R06",
+      "title": "Mismatched confirmation",
+      "data": "{\"confirm\":\"54321\"}",
+      "steps": "Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history",
+      "expected": "Account numbers do not match. No payment posted",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-03",
+      "req": "R06",
+      "title": "Missing payee",
+      "data": "{\"payee\":\"\"}",
+      "steps": "Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history",
+      "expected": "Enter valid payee details. No payment posted",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-04",
+      "req": "R06",
+      "title": "Non-numeric account",
+      "data": "{\"number\":\"ABCD\",\"confirm\":\"ABCD\"}",
+      "steps": "Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history",
+      "expected": "Enter valid payee details. No payment posted",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-05",
+      "req": "R06",
+      "title": "Zero amount",
+      "data": "{\"amount\":\"0\"}",
+      "steps": "Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history",
+      "expected": "Enter a positive amount with up to two decimal places. No payment posted",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-06",
+      "req": "R06",
+      "title": "Negative amount",
+      "data": "{\"amount\":\"-5\"}",
+      "steps": "Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history",
+      "expected": "Enter a positive amount with up to two decimal places. No payment posted",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-07",
+      "req": "R06",
+      "title": "Insufficient funds",
+      "data": "{\"amount\":\"1000.01\"}",
+      "steps": "Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history",
+      "expected": "Insufficient funds. No payment posted",
+      "risk": "High"
+    },
+    {
+      "id": "BILL-08",
+      "req": "R06",
+      "title": "Blank amount",
+      "data": "{\"amount\":\"\"}",
+      "steps": "Sign in; enter otherwise valid bill details with specified input; submit; inspect balance/history",
+      "expected": "Enter a positive amount with up to two decimal places. No payment posted",
+      "risk": "High"
+    },
+    {
+      "id": "HIST-01",
+      "req": "R07",
+      "title": "Filter All",
+      "data": "One transfer and one bill",
+      "steps": "Complete both transactions; History; select All",
+      "expected": "2 matching transaction(s)",
+      "risk": "Medium"
+    },
+    {
+      "id": "HIST-02",
+      "req": "R07",
+      "title": "Filter Transfer",
+      "data": "One transfer and one bill",
+      "steps": "Complete both transactions; History; select Transfer",
+      "expected": "1 matching transaction(s)",
+      "risk": "Medium"
+    },
+    {
+      "id": "HIST-03",
+      "req": "R07",
+      "title": "Filter Bill payment",
+      "data": "One transfer and one bill",
+      "steps": "Complete both transactions; History; select Bill payment",
+      "expected": "1 matching transaction(s)",
+      "risk": "Medium"
+    },
+    {
+      "id": "HIST-04",
+      "req": "R07",
+      "title": "Empty filter",
+      "data": "One transfer only",
+      "steps": "Transfer 10; History; filter Bill payment",
+      "expected": "No matching records",
+      "risk": "Medium"
+    },
+    {
+      "id": "PROF-01",
+      "req": "R08",
+      "title": "Valid profile update",
+      "data": "Alex Test; 5551234",
+      "steps": "Sign in; Profile; update name and phone; Save; revisit",
+      "expected": "Both fields persist in session",
+      "risk": "Medium"
+    },
+    {
+      "id": "PROF-02",
+      "req": "R08",
+      "title": "Blank name",
+      "data": "[\"\",\"5550100\"]",
+      "steps": "Sign in; Profile; submit specified details",
+      "expected": "Validation; original profile remains",
+      "risk": "Medium"
+    },
+    {
+      "id": "PROF-03",
+      "req": "R08",
+      "title": "Invalid phone",
+      "data": "[\"Demo Customer\",\"abc\"]",
+      "steps": "Sign in; Profile; submit specified details",
+      "expected": "Validation; original profile remains",
+      "risk": "Medium"
+    },
+    {
+      "id": "SESS-01",
+      "req": "R09",
+      "title": "Logout",
+      "data": "Authenticated user",
+      "steps": "Click logout",
+      "expected": "Sign-in screen; account controls hidden",
+      "risk": "High"
+    },
+    {
+      "id": "SESS-02",
+      "req": "R09",
+      "title": "Reset demo",
+      "data": "A completed transfer",
+      "steps": "Reset; sign in again",
+      "expected": "Initial balances; no transaction",
+      "risk": "Medium"
+    }
+  ],
+  "results": [
+    {
+      "build": 1,
+      "id": "AUTH-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 1,
+      "id": "AUTH-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 1,
+      "id": "AUTH-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 1,
+      "id": "AUTH-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 1,
+      "id": "AUTH-05",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 1,
+      "id": "ACC-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 1,
+      "id": "ACC-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99999
+          },
+          {
+            "id": "Savings",
+            "cents": 50001
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 0
+          },
+          {
+            "id": "Savings",
+            "cents": 150000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 100000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 102500
+          },
+          {
+            "id": "Savings",
+            "cents": 47500
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Savings",
+            "to": "Checking",
+            "n": 2500
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-05",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-06",
+      "result": "Fail",
+      "detail": "Expected values to be strictly equal: + actual - expected + 'Transfer completed.' - 'Enter a positive amount with up to two decimal places.' ",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 101000
+          },
+          {
+            "id": "Savings",
+            "cents": 49000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": -1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-07",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-08",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-09",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-10",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Insufficient funds.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "XFER-11",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Choose different accounts.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Bill payment completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-02",
+      "result": "Fail",
+      "detail": "Expected values to be strictly equal: + actual - expected + 'Bill payment completed.' - 'Account numbers do not match.' ",
+      "observed": {
+        "message": "Bill payment completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter valid payee details.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter valid payee details.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-05",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-06",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-07",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Insufficient funds.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "BILL-08",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 1,
+      "id": "HIST-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 98000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-002",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          },
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 1,
+      "id": "HIST-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 98000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-002",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          },
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 1,
+      "id": "HIST-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 98000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-002",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          },
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 1,
+      "id": "HIST-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 1,
+      "id": "PROF-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Profile"
+      }
+    },
+    {
+      "build": 1,
+      "id": "PROF-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a name and a valid phone number.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Profile"
+      }
+    },
+    {
+      "build": 1,
+      "id": "PROF-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a name and a valid phone number.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Profile"
+      }
+    },
+    {
+      "build": 1,
+      "id": "SESS-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 1,
+      "id": "SESS-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "AUTH-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "AUTH-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "AUTH-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "AUTH-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "AUTH-05",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Invalid username or password.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "ACC-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "ACC-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99999
+          },
+          {
+            "id": "Savings",
+            "cents": 50001
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 0
+          },
+          {
+            "id": "Savings",
+            "cents": 150000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 100000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Transfer completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 102500
+          },
+          {
+            "id": "Savings",
+            "cents": 47500
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Savings",
+            "to": "Checking",
+            "n": 2500
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-05",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-06",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-07",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-08",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-09",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-10",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Insufficient funds.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "XFER-11",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Choose different accounts.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Transfer"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Bill payment completed.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Account numbers do not match.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter valid payee details.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter valid payee details.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-05",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-06",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-07",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Insufficient funds.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "BILL-08",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a positive amount with up to two decimal places.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Bill Pay"
+      }
+    },
+    {
+      "build": 2,
+      "id": "HIST-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 98000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-002",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          },
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 2,
+      "id": "HIST-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 98000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-002",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          },
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 2,
+      "id": "HIST-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 98000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-002",
+            "type": "Bill payment",
+            "from": "Checking",
+            "to": "Demo Utilities",
+            "n": 1000
+          },
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 2,
+      "id": "HIST-04",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 99000
+          },
+          {
+            "id": "Savings",
+            "cents": 51000
+          }
+        ],
+        "transactions": [
+          {
+            "id": "TX-001",
+            "type": "Transfer",
+            "from": "Checking",
+            "to": "Savings",
+            "n": 1000
+          }
+        ],
+        "loggedIn": true,
+        "screen": "History"
+      }
+    },
+    {
+      "build": 2,
+      "id": "PROF-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Profile"
+      }
+    },
+    {
+      "build": 2,
+      "id": "PROF-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a name and a valid phone number.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Profile"
+      }
+    },
+    {
+      "build": 2,
+      "id": "PROF-03",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "Enter a name and a valid phone number.",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Profile"
+      }
+    },
+    {
+      "build": 2,
+      "id": "SESS-01",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": false,
+        "screen": "Overview"
+      }
+    },
+    {
+      "build": 2,
+      "id": "SESS-02",
+      "result": "Pass",
+      "detail": "All assertions matched",
+      "observed": {
+        "message": "",
+        "balances": [
+          {
+            "id": "Checking",
+            "cents": 100000
+          },
+          {
+            "id": "Savings",
+            "cents": 50000
+          }
+        ],
+        "transactions": [],
+        "loggedIn": true,
+        "screen": "Overview"
+      }
+    }
+  ]
+}

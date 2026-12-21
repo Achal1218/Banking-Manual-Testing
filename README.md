@@ -1,37 +1,45 @@
-# Banking Manual Testing
+# Finch Bank – Manual QA Testing
 
-A personal QA practice project for testing the [ParaBank demo application](https://parabank.parasoft.com/parabank/index.htm). The focus is on banking workflows, identifying defects, reporting them clearly, and verifying fixes.
+A self-contained banking QA practice project covering the full defect lifecycle, from requirement analysis and test design to bug reporting, fixing, retesting and regression.
 
-## Scope
+## Demo application
 
-- User registration and login
-- Account overview and new account creation
-- Fund transfers and transaction history
-- Bill payments and profile updates
-- Negative testing, smoke testing and regression testing
+[Open the demo on GitHub Pages](https://achal1218.github.io/Banking-Manual-Testing/) (verified live), or download and open [index.html](index.html) in a browser. No server or database is required.
 
-## Project documents
+- **Username:** `qa.demo`
+- **Password:** `Demo123!`
+- **Build 1.0:** intentionally includes two known defects for training.
+- **Build 1.1:** contains the fixes and is the default when opening the app.
+- **Reset demo:** restores the starting balances and clears transactions.
 
-| Document | Purpose |
+This is a fully simulated app. No real money, banking accounts, real credentials or personal information are used. All changes are in memory and reset on reload.
+
+## Quality results
+
+| Check | Build 1.0 | Build 1.1 |
+| --- | ---: | ---: |
+| Cases checked | 35 | 35 |
+| Passed | 33 | 35 |
+| Failed | 2 | 0 |
+| Pass rate | 94.3% | 100% |
+
+These are actual results from a local JavaScript logic test harness running the app's original form handlers with a minimal simulated DOM. The two defects were also reproduced and retested through interactive Chrome browser checks. Valid transfer and bill payment regression checks passed in the browser. See [browser screenshots and evidence](Browser-Evidence.md). These are training results, not production release approval.
+
+## Project documentation
+
+| File | Purpose |
 | --- | --- |
-| [Test Plan](Test-Plan.md) | Scope, risks, environment and entry/exit criteria |
-| [Test Cases](Test-Cases.md) | Detailed functional, negative and boundary tests |
-| [Traceability Matrix](RTM.md) | Coverage against practice requirements |
-| [Defect Tracking](Defect-Tracking.md) | Bug reporting format, severity and defect lifecycle |
-| [Retesting & Regression](Retesting-and-Regression.md) | Fix verification and impact-based regression checklist |
-| [Execution Summary](Test-Execution.md) | Execution log, evidence and release assessment |
+| [Test Plan](Test-Plan.md) | Scope, requirements, test data, risks |
+| [Test Cases](Test-Cases.md) | 35 steps-based manual checks |
+| [RTM](RTM.md) | Requirement coverage and results |
+| [Defect Tracking](Defect-Tracking.md) | Observed seeded defects and evidence |
+| [Retesting & Regression](Retesting-and-Regression.md) | Fix verification and impact analysis |
+| [Test Execution](Test-Execution.md) | Run results, metrics, closure decision |
+| [Raw evidence](execution.json) | Actual messages, balances and transaction records |
+| [Browser evidence](Browser-Evidence.md) | Actual defect, retest and regression screenshots |
 
-## Testing approach
+## Reproduce
 
-1. Understand the application and prepare test data.
-2. Run smoke tests before detailed testing.
-3. Compare actual behaviour with the expected result.
-4. Raise reproducible defects using GitHub Issues.
-5. Retest a fix when a new build is available; close the defect or reopen it.
-6. Run impacted regression cases and record the results.
+Open build 1.0, follow a failing test case, switch to build 1.1, and repeat the same steps. For independent repeatable logic verification, run `node verify-logic.cjs` (no dependencies). For real browser replay, install Node.js and run `npm install`, `npx playwright install chromium`, then `npm run test:browser`. Browser replay is separate from the recorded logic results.
 
-## Current status
-
-Test design prepared. Execution and defect logging are pending. The requirements are practice assumptions, not official ParaBank specifications. No pass/fail results or defects are claimed before testing.
-
-Only fictional customer information and demo accounts will be used. No real banking credentials or client data are kept in this repository.
+The implementation is a training sandbox, not a production banking system. Login is fictional, and no data is transmitted. 

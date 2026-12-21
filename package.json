@@ -1,0 +1,1 @@
+{"name":"finch-bank-qa","private":true,"scripts":{"test":"node verify-logic.cjs","test:browser":"node verify.cjs"},"devDependencies":{"playwright":"^1.51.0"}}
